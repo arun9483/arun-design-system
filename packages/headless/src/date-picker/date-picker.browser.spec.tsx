@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { useState } from 'react';
 import { DatePicker } from './index';
 import type { DatePickerRootProps } from './DatePickerRoot';
@@ -8,6 +8,15 @@ import type { DatePickerRangeRootProps, DateRangeValue } from './DatePickerRange
 import { Calendar } from '../calendar';
 
 /** Runs in a real browser: native date inputs, the popover API, real focus and forms. */
+
+// A range with only a start opens on today's month: pin today so the October picks are on screen.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 9, 1, 12));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const focused = () => document.activeElement;
 const day = (name: string) => screen.getByRole('button', { name });
